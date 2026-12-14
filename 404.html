@@ -1,0 +1,26 @@
+<script>
+var link = document.location +"";
+var data = link.split("/");
+var link= data[[data.length - 1]];
+if(link!=null && link.length>10){
+	if (link.indexOf('-') > -1){
+		var a=link.split("-");
+		if(a[0]=="c"){
+			link="itm_cadaz=c&";
+		}else if(a[0]=="u"){
+			link="itm_cadaz=u&";
+		}
+		var s=a[1].split("_");
+		var e=a[2].split("_");
+		link+="subid="+s[1]+"&";;
+		if(e[2]!=""){
+			link+="icy="+e[1]+"_"+e[2];
+		}else{
+			link+="icy="+e[1];
+		}
+	}
+	window.location.replace("https://wapsir.com?" + link);
+}else{
+	window.location.replace("https://www.google.fr");
+}
+</script>
